@@ -99,18 +99,18 @@ Humans approve structural change.
 Multiple runtimes.
 Single ontology authority.
 
-## 🦞 🫘 Human ↔ AI Collaboration Model
+## Human ↔ AI Collaboration Model
 
 trood-ontop explicitly defines roles:
 
-### Beans (Humans)
+### Humans 🫘
 
 - Define ontology
 - Approve schema evolution
 - Review DSL changes
 - Guard invariants
 
-### Lobsters (AI Agents)
+### AI Agents 🦞
 
 - Scaffold runtime code
 - Draft rule packs
