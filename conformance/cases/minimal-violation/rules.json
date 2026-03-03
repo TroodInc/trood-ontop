@@ -1,0 +1,11 @@
+{
+  "version": "0.1",
+  "rules": [
+    {
+      "id": "forbid-a-to-b",
+      "kind": "forbid_dependency",
+      "from": { "node": "svc.a" },
+      "to": { "node": "svc.b" }
+    }
+  ]
+}

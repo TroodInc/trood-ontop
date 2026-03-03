@@ -1,0 +1,10 @@
+{
+  "version": "0.1",
+  "nodes": [
+    { "id": "svc.a", "kind": "service" },
+    { "id": "svc.b", "kind": "service" }
+  ],
+  "edges": [
+    { "from": "svc.a", "to": "svc.b", "kind": "depends_on" }
+  ]
+}

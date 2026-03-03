@@ -9,6 +9,13 @@ It provides:
 - AI-assisted explanation layer (advisory only)
 - A governance model for human ↔ AI collaboration
 
+Key docs in this repository:
+- GOVERNANCE.md
+- SPEC_ARTIFACTS.md
+- ERROR_MODEL.md
+- COMPATIBILITY_MATRIX.md
+- conformance/README.md
+
 This repository is the coordination hub of the trood-ontop ecosystem.
 
 Core Repositories:
@@ -137,9 +144,10 @@ It does not contain runtime code.
 
 ### Phase 1
 
-- Lock ontology v0.1
-- Scaffold Go runtime CLI
-- Scaffold TS runtime CLI
+- Lock canonical formats (JSON rule DSL + dependency graph input)
+- Define spec artifacts (JSON Schemas)
+- Create golden conformance corpus structure
+- Define stable error model + exit codes
 - Publish governance model
 
 ### Phase 2
@@ -167,6 +175,10 @@ Runtime repos may not alter ontology definitions.
 
 See:
 - GOVERNANCE.md
+- SPEC_ARTIFACTS.md
+- ERROR_MODEL.md
+- COMPATIBILITY_MATRIX.md
+- conformance/README.md
 - CONTRIBUTING.md
 
 ## 🧠 Why Not Just a Linter?

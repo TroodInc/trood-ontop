@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: trood-ontop-spec
+    url: https://github.com/troodinc/trood-ontop-spec
+    about: Canonical schemas and spec source of truth
+  - name: trood-ontop-validator
+    url: https://github.com/troodinc/trood-ontop-validator
+    about: Deterministic Go validator runtime
+  - name: trood-ontop-interface
+    url: https://github.com/troodinc/trood-ontop-interface
+    about: TypeScript interface and tooling

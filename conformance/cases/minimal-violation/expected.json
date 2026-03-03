@@ -1,0 +1,19 @@
+{
+  "exitCode": 1,
+  "errors": [
+    {
+      "code": "RULE_VIOLATION",
+      "message": "Dependency svc.a -> svc.b is forbidden by rule forbid-a-to-b.",
+      "severity": "error",
+      "location": {
+        "kind": "graph",
+        "pointer": "/edges/0"
+      },
+      "details": {
+        "ruleId": "forbid-a-to-b",
+        "from": "svc.a",
+        "to": "svc.b"
+      }
+    }
+  ]
+}
