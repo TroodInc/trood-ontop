@@ -11,6 +11,28 @@ It provides:
 
 This repository is the coordination hub of the trood-ontop ecosystem.
 
+Core Repositories:
+
+- trood-ontop-spec → https://github.com/troodinc/trood-ontop-spec
+    Ontology schema
+    DSL grammar
+    Invariants
+    Spec evolution rules
+    Versioning
+- trood-ontop-validator → https://github.com/troodinc/trood-ontop-validator
+    Rule execution engine
+    Static analysis adapters
+    CLI
+    Exit codes
+    CI integration
+- trood-ontop-interface → https://github.com/troodinc/trood-ontop-interface
+    AI explanation commands
+    Semantic query layer
+    TS SDK
+    IDE integration
+    SaaS scaffolding
+    Agent adapters
+
 ## 🌍 Ecosystem Structure
 
 trood-ontop consists of three primary repositories:
@@ -27,7 +49,7 @@ trood-ontop consists of three primary repositories:
 This is the source of truth.
 
 ### 2️⃣ Go Runtime
-**trood-ontop-go**
+**trood-ontop-validator**
 
 - Reference CLI implementation
 - Deterministic validator engine
@@ -37,7 +59,7 @@ This is the source of truth.
 Intended for infrastructure-heavy and backend systems.
 
 ### 3️⃣ TypeScript Runtime
-**trood-ontop-ts**
+**trood-ontop-interface**
 
 - Node ecosystem integration
 - Frontend / SaaS integration
