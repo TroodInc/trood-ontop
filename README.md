@@ -9,13 +9,6 @@ It provides:
 - AI-assisted explanation layer (advisory only)
 - A governance model for human ↔ AI collaboration
 
-Key docs in this repository:
-- GOVERNANCE.md
-- SPEC_ARTIFACTS.md
-- ERROR_MODEL.md
-- COMPATIBILITY_MATRIX.md
-- conformance/README.md
-
 This repository is the coordination hub of the trood-ontop ecosystem.
 
 Core Repositories:
@@ -139,6 +132,13 @@ This metarepo contains:
 - Ecosystem documentation
 
 It does not contain runtime code.
+
+Key docs in this repository:
+- GOVERNANCE.md
+- SPEC_ARTIFACTS.md
+- ERROR_MODEL.md
+- COMPATIBILITY_MATRIX.md
+- conformance/README.md
 
 ## 🚀 Roadmap
 
