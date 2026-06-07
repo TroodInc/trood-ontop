@@ -1,224 +1,84 @@
-# trood-ontop
+# Ontop Core
 
-trood-ontop is a cross-language ontology enforcement ecosystem for software architecture.
+**An open standard for representing software topology.**
 
-It provides:
-- A formal architecture ontology
-- A rule DSL for structural constraints
-- Deterministic validation engines (Go, TypeScript)
-- AI-assisted explanation layer (advisory only)
-- A governance model for human ↔ AI collaboration
+Ontop Core gives systems a shared vocabulary for their own structure — nodes, edges, dependency kinds, and technology references — in a canonical, machine-readable format. Tools, platforms, and AI advisors can reason about topology without guessing.
 
-This repository is the coordination hub of the trood-ontop ecosystem.
+Think of it like OpenAPI for software architecture: the schema is the contract, implementations verify against it, and the ecosystem builds on top.
 
-Core Repositories:
+---
 
-- trood-ontop-spec → https://github.com/troodinc/trood-ontop-spec
-    Ontology schema
-    DSL grammar
-    Invariants
-    Spec evolution rules
-    Versioning
-- trood-ontop-validator → https://github.com/troodinc/trood-ontop-validator
-    Rule execution engine
-    Static analysis adapters
-    CLI
-    Exit codes
-    CI integration
-- trood-ontop-interface → https://github.com/troodinc/trood-ontop-interface
-    AI explanation commands
-    Semantic query layer
-    TS SDK
-    IDE integration
-    SaaS scaffolding
-    Agent adapters
+## The Standard
 
-## 🌍 Ecosystem Structure
+A topology in Ontop Core is a JSON document:
 
-trood-ontop consists of three primary repositories:
+```json
+{
+  "version": "0.1",
+  "nodes": [
+    { "id": "api", "kind": "backend", "label": "API Service", "technologyId": "nestjs" },
+    { "id": "db",  "kind": "database", "label": "PostgreSQL", "technologyId": "postgresql" }
+  ],
+  "edges": [
+    { "from": "api", "to": "db", "kind": "depends_on" }
+  ]
+}
+```
 
-### 1️⃣ Specification
-**trood-ontop-spec**
+**Node kinds:** `service` · `frontend` · `backend` · `database` · `infrastructure` · `integration`
 
-- Canonical ontology definition
-- Rule DSL grammar
-- Invariants
-- Versioning
-- Governance of schema evolution
+**Edge kinds:** `depends_on` · `implements`
 
-This is the source of truth.
+**`technologyId`** — optional reference to a technology registry entry (e.g. Trood Tree).
 
-### 2️⃣ Go Runtime
-**trood-ontop-validator**
+---
 
-- Reference CLI implementation
-- Deterministic validator engine
-- Boundary enforcement
-- Production-grade enforcement layer
+## Ecosystem
 
-Intended for infrastructure-heavy and backend systems.
+| Repo | Role |
+|------|------|
+| [`trood-ontop-spec`](https://github.com/TroodInc/trood-ontop-spec) | The schema — source of truth for all node kinds, edge kinds, and rule grammar |
+| [`trood-ontop-validator`](https://github.com/TroodInc/trood-ontop-validator) | Reference CLI validator (Go) — deterministic, CI-friendly, exit-code driven |
+| [`trood-ontop-interface`](https://github.com/TroodInc/trood-ontop-interface) | Archived — AI advisory layer is now handled natively by implementations |
+| `trood-ontop` (this repo) | Standard documentation and governance |
 
-### 3️⃣ TypeScript Runtime
-**trood-ontop-interface**
+---
 
-- Node ecosystem integration
-- Frontend / SaaS integration
-- AI-native tooling support
-- Semantic layer adapters
+## Reference Implementation
 
-Intended for application-layer and agentic systems.
+**[Product Engine](https://engine.trood.com) by Trood** is the flagship commercial implementation of Ontop Core:
 
-## 🎯 Vision
+- Stores project topologies in Ontop Core format
+- Technology nodes grounded in [Trood Tree](https://github.com/TroodInc/trood-tree-back) — a curated technology registry
+- GPT advisor receives topology as context for planning and analysis
+- Architecture sketch flow auto-populates topology from confirmed layers
 
-Modern AI systems fail in production because they operate on implicit structure.
+---
 
-trood-ontop introduces:
+## Core Principles
 
-> An explicit ontology firewall for software systems.
+**Spec-driven** — topology is defined before enforcement. The schema is the authority.
 
-- Every architectural rule must reference defined ontology elements.
-- Every runtime must conform to the canonical schema.
-- AI can assist — but never redefine structure.
+**Deterministic validation** — the validator produces the same result on every run. No prompts, no interpretation.
 
-## 🧬 Core Principles
+**AI is advisory** — AI may explain, suggest, and scaffold. Humans approve structural change.
 
-### 1. Spec-Driven Development
-Architecture is defined before enforcement.
+**Cross-language** — one schema, multiple runtimes. The Go validator and any future TypeScript or Python implementation must produce identical results.
 
-### 2. Ontology as Boundary
-Undefined structure is invalid structure.
+---
 
-### 3. Deterministic Enforcement
-Validation does not depend on prompts.
+## Governance
 
-### 4. AI is Advisory
-AI may explain, draft, and suggest.
-Humans approve structural change.
+Ontop Core evolves through a structured proposal process. Changes to the schema require a formal proposal, impact analysis, version bump, and human approval.
 
-### 5. Cross-Language Consistency
-Multiple runtimes.
-Single ontology authority.
+AI contributors (Lobsters) may draft rule packs, scaffold runtime code, and suggest ontology extensions. Human contributors (Beans) define the ontology, approve schema evolution, and guard invariants.
 
-## Human ↔ AI Collaboration Model
+See [GOVERNANCE.md](GOVERNANCE.md) for the full model.
 
-trood-ontop explicitly defines roles:
+---
 
-### Humans 🫘
+## Status
 
-- Define ontology
-- Approve schema evolution
-- Review DSL changes
-- Guard invariants
+**v0.2** — active.
 
-### AI Agents 🦞
-
-- Scaffold runtime code
-- Draft rule packs
-- Generate documentation
-- Suggest ontology extensions
-- Provide impact analysis
-
-AI contributions must include an ontology impact statement.
-
-## 📦 What This Repository Contains
-
-This metarepo contains:
-
-- Vision and philosophy
-- Cross-repo governance
-- Contribution standards
-- AI collaboration rules
-- Roadmap
-- Ecosystem documentation
-
-It does not contain runtime code.
-
-Key docs in this repository:
-- GOVERNANCE.md
-- SPEC_ARTIFACTS.md
-- ERROR_MODEL.md
-- COMPATIBILITY_MATRIX.md
-- conformance/README.md
-
-## 🚀 Roadmap
-
-### Phase 1
-
-- Lock canonical formats (JSON rule DSL + dependency graph input)
-- Define spec artifacts (JSON Schemas)
-- Create golden conformance corpus structure
-- Define stable error model + exit codes
-- Publish governance model
-
-### Phase 2
-
-- Boundary enforcement engine
-- Rule DSL execution
-- AI explanation command
-
-### Phase 3
-
-- Semantic export layer
-- Plugin rule packs
-- Graph database integration (optional)
-
-## 📜 Governance
-
-Ontology changes require:
-
-- Formal proposal
-- Impact analysis
-- Version bump
-- Human approval
-
-Runtime repos may not alter ontology definitions.
-
-See:
-- GOVERNANCE.md
-- SPEC_ARTIFACTS.md
-- ERROR_MODEL.md
-- COMPATIBILITY_MATRIX.md
-- conformance/README.md
-- CONTRIBUTING.md
-
-## 🧠 Why Not Just a Linter?
-
-trood-ontop is not a linter.
-
-It is:
-
-- A structural ontology engine
-- A semantic boundary enforcement layer
-- A foundation for AI-safe architecture
-
-## 🔐 Long-Term Direction
-
-trood-ontop aims to become:
-
-- A cross-language architectural standard
-- A semantic layer for agentic systems
-- A deterministic substrate beneath AI orchestration
-
-## 🤝 Contributing
-
-Start here:
-
-- Read CONTRIBUTING.md
-- Review governance levels
-- Choose a runtime repo
-- Propose safely
-
-We welcome:
-
-- Rule packs
-- Runtime improvements
-- Spec clarifications
-- AI governance refinements
-
-## ⚠️ Experimental Status
-
-v0.x — rapid iteration phase.
-
-- Schema may evolve.
-- Governance is explicit.
-- Architecture discipline is mandatory.
+The schema is stable for the PE topology use case. The Go validator is the reference implementation. Contributions welcome via the spec and validator repos.

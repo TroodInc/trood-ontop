@@ -1,4 +1,13 @@
-# Governance
+# Ontop Core Governance
+
+Ontop Core is an open standard for software topology. Anyone may implement it.
+Product Engine by Trood is the reference commercial implementation.
+
+This document defines how the standard evolves — who may propose changes,
+how AI assists without replacing human judgment, and how implementations
+signal compatibility.
+
+---
 
 This repository is the coordination hub for the trood-ontop ecosystem.
 
